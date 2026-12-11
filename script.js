@@ -29,16 +29,15 @@ sections.forEach((section) => observer.observe(section));
 const emailButton = document.getElementById('emailButton');
 
 if (emailButton) {
-  const gmailWeb = 'https://mail.google.com/mail/?view=cm&fs=1&to=agraprana2009@gmail.com';
+  const email = 'agraprana2009@gmail.com';
+  const gmailWeb = `https://mail.google.com/mail/?view=cm&fs=1&to=${email}`;
 
-  const gmailApp = 'intent://co?to=agraprana2009@gmail.com#Intent;scheme=googlegmail;package=com.google.android.gm;S.browser_fallback_url='
-    + encodeURIComponent(gmailWeb) + ';end';
+  emailButton.addEventListener('click', function (event) {
+    if (/Android/i.test(navigator.userAgent)) {
+      event.preventDefault();
 
-  if (/Android/i.test(navigator.userAgent)) {
-    emailButton.href = gmailApp;
-    emailButton.removeAttribute('target');
-  } else {
-    emailButton.href = gmailWeb;
-    emailButton.target = '_blank';
-  }
+      window.location.href =
+        `intent://co?to=${email}#Intent;scheme=googlegmail;package=com.google.android.gm;end`;
+    }
+  });
 }
