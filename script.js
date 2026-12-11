@@ -25,11 +25,10 @@ const observer = new IntersectionObserver((entries) => {
 }, { rootMargin: '-35% 0px -55% 0px' });
 sections.forEach((section) => observer.observe(section));
 
-// Pengaturan tombol email untuk HP dan PC
+// Tombol membuka aplikasi Gmail
 const emailButton = document.getElementById('emailButton');
 
-if (/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) {
+if (emailButton) {
   emailButton.href = 'googlegmail://co?to=agraprana2009@gmail.com';
-} else {
-  emailButton.href = 'mailto:agraprana2009@gmail.com';
+  emailButton.removeAttribute('target');
 }
