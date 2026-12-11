@@ -24,11 +24,9 @@ const observer = new IntersectionObserver((entries) => {
   });
 }, { rootMargin: '-35% 0px -55% 0px' });
 sections.forEach((section) => observer.observe(section));
-
-// Tombol membuka aplikasi Gmail
+// Khusus HP: buka aplikasi Gmail
 const emailButton = document.getElementById('emailButton');
 
-if (emailButton) {
+if (/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) {
   emailButton.href = 'googlegmail://co?to=agraprana2009@gmail.com';
-  emailButton.removeAttribute('target');
 }
