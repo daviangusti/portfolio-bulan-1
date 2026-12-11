@@ -24,9 +24,12 @@ link.classList.toggle('active', link.getAttribute('href') === #${entry.target.id
 });
 }, { rootMargin: '-35% 0px -55% 0px' });
 sections.forEach((section) => observer.observe(section));
-// Khusus HP: buka aplikasi Gmail
+
+// Pengaturan tombol email untuk HP dan PC
 const emailButton = document.getElementById('emailButton');
 
 if (/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) {
 emailButton.href = 'googlegmail://co?to=agraprana2009@gmail.com';
+} else {
+emailButton.href = 'mailto:agraprana2009@gmail.com';
 }
