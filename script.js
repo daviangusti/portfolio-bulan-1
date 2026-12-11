@@ -24,9 +24,21 @@ const observer = new IntersectionObserver((entries) => {
   });
 }, { rootMargin: '-35% 0px -55% 0px' });
 sections.forEach((section) => observer.observe(section));
-// Khusus HP: buka aplikasi Gmail
+
+// Tombol Kirim Email: Gmail APK atau Gmail Web
 const emailButton = document.getElementById('emailButton');
 
-if (/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) {
-  emailButton.href = 'googlegmail://co?to=agraprana2009@gmail.com';
+if (emailButton) {
+  const gmailWeb = 'https://mail.google.com/mail/?view=cm&fs=1&to=agraprana2009@gmail.com';
+
+  const gmailApp = 'intent://co?to=agraprana2009@gmail.com#Intent;scheme=googlegmail;package=com.google.android.gm;S.browser_fallback_url='
+    + encodeURIComponent(gmailWeb) + ';end';
+
+  if (/Android/i.test(navigator.userAgent)) {
+    emailButton.href = gmailApp;
+    emailButton.removeAttribute('target');
+  } else {
+    emailButton.href = gmailWeb;
+    emailButton.target = '_blank';
+  }
 }
